@@ -2,16 +2,29 @@
 
 A responsive, dependency-free site for GitHub Pages. Only public project evidence is included. No contact form, tracker, third-party fonts, personal contact details, employer claims, or project credentials.
 
+**Live site:** [Engineering Portfolio](https://varunjakkampudi-tech.github.io/portfolio/)
+
 ## Local preview
 
-Run `python -m http.server 8000` in this folder and open http://localhost:8000/. No build is required. The site uses relative asset URLs, so it can live at either a domain root or a repository subpath.
+From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/. No build is required. The site uses relative asset URLs, so it can live at either a domain root or a repository subpath.
+
+## Repository map
+
+- [index.html](index.html) holds the project summaries, navigation, and page structure.
+- [styles.css](styles.css) controls the responsive layout and presentation.
+- [favicon.svg](favicon.svg) is the local site icon.
+- `.nojekyll` keeps the deployment static.
+
+## Before publishing
+
+At a narrow and a wide viewport, check that the page does not overflow horizontally, the project links reach public evidence, and the favicon and stylesheet load without errors. Use the keyboard to reach the skip link and navigate to the project sections.
 
 ## Publish after reviewing
 
 1. Check the spelling, project summaries, and outbound links. Do not add private details or uploads.
 2. Put the contents of this folder at the repository root on the chosen source branch. Include the empty `.nojekyll` file.
 3. In GitHub, select **Settings → Pages → Deploy from a branch**, then the approved branch and **/(root)**. Verify the deployed URL shown by GitHub. [GitHub Pages source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-4. Check the public URL in an incognito browser including a narrow viewport. No GitHub Pages URL has been assigned by this draft.
+4. Check the public URL in an incognito browser including a narrow viewport.
 
 ## Evidence
 
