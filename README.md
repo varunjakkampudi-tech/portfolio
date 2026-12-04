@@ -4,7 +4,18 @@ A responsive, dependency-free site for GitHub Pages. Only public project evidenc
 
 ## Local preview
 
-Run `python -m http.server 8000` in this folder and open http://localhost:8000/. No build is required. The site uses relative asset URLs, so it can live at either a domain root or a repository subpath.
+From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/. No build is required. The site uses relative asset URLs, so it can live at either a domain root or a repository subpath.
+
+## Repository map
+
+- [index.html](index.html) holds the project summaries, navigation, and page structure.
+- [styles.css](styles.css) controls the responsive layout and presentation.
+- [favicon.svg](favicon.svg) is the local site icon.
+- `.nojekyll` keeps the deployment static.
+
+## Before publishing
+
+At a narrow and a wide viewport, check that the page does not overflow horizontally, the project links reach public evidence, and the favicon and stylesheet load without errors. Use the keyboard to reach the skip link and navigate to the project sections.
 
 ## Publish after reviewing
 
