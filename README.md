@@ -11,6 +11,7 @@ From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and 
 ## Repository map
 
 - [index.html](index.html) holds the project summaries, navigation, and page structure.
+- [case-studies.html](case-studies.html) walks through three design decisions, failure modes, trade-offs and pinned public source references.
 - [styles.css](styles.css) controls the responsive layout and presentation.
 - [favicon.svg](favicon.svg) is the local site icon.
 - `.nojekyll` keeps the deployment static.
