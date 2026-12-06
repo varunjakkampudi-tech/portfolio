@@ -84,7 +84,7 @@ nav [aria-current="page"] { color: var(--green); text-decoration: underline; }
 .case-heading > p:last-child { color: var(--muted); margin: .85rem 0 1.25rem; }
 .case-flow { counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .6rem; list-style: none; padding: 0; margin: 1.25rem 0; }
 .case-flow li { counter-increment: step; display: flex; align-items: center; gap: .65rem; border: 1px solid var(--line); border-radius: .65rem; min-width: 0; padding: .7rem; background: white; color: var(--ink); font-weight: 700; }
-.case-flow li::before { content: counter(step, decimal-leading-zero); color: var(--green); font: 700 .73rem/1 var(--mono); }
+.case-flow li::before { content: counter(step, decimal-leading-zero); flex: none; white-space: nowrap; color: var(--green); font: 700 .73rem/1 var(--mono); }
 .case-details { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .95rem; margin-bottom: .75rem; }
 .case-details dd { margin-top: .24rem; }
 .source-links { display: flex; flex-wrap: wrap; gap: 0 1.45rem; margin: 0; padding-left: 1.2rem; }
