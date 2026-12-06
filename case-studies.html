@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Three engineering case studies by Varun Jakkampudi: data provenance, deployment boundaries, and safe retries.">
+  <meta name="theme-color" content="#f7f8f3">
+  <title>Engineering Case Studies · Varun Jakkampudi</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap site-header">
+  <a class="brand" href="./" aria-label="Varun Jakkampudi, home"><span class="mark" aria-hidden="true">VJ</span> Varun Jakkampudi</a>
+  <nav aria-label="Main navigation"><a href="./#work">Work</a><a href="./case-studies.html" aria-current="page">Case studies</a><a href="https://github.com/varunjakkampudi-tech">GitHub<span aria-hidden="true"> ↗</span></a></nav>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <section class="case-intro" aria-labelledby="intro">
+    <p class="eyebrow">Engineering case studies</p>
+    <h1 id="intro">The decisions behind <span>the code.</span></h1>
+    <p class="lead">Three projects, each with a different failure mode. Follow the system, inspect the public source, and see what the evidence does and doesn’t establish.</p>
+    <nav class="case-nav" aria-label="Case studies"><a href="#careerscope">01 CareerScope</a><a href="#oraone">02 OraOne</a><a href="#fixhub24">03 FixHub24</a></nav>
+  </section>
+
+  <article id="careerscope" class="case career section" aria-labelledby="career-title">
+    <header class="case-heading">
+      <p class="eyebrow">01 / CareerScope</p>
+      <h2 id="career-title">Don’t invent missing job data.</h2>
+      <p>Provider records can disagree or omit fields. Candidates still need to compare jobs and control every application transition.</p>
+    </header>
+    <ol class="case-flow" aria-label="CareerScope architecture flow"><li>Next.js client</li><li>Fastify API</li><li>PostgreSQL outbox</li><li>Queue and workers</li></ol>
+    <dl class="case-details">
+      <div><dt>Decision</dt><dd>Keep matching deterministic and retain provider provenance. Show missing values as unknown instead of substituting plausible defaults.</dd></div>
+      <div><dt>Trade-off</dt><dd>Recording work in a transactional outbox avoids relying on a queue write inside the browser request. The publisher and workers are separate processes to operate and test.</dd></div>
+      <div><dt>Evidence boundary</dt><dd>The public repository documents local build, integration and browser checks. Those are not evidence of live-provider coverage or a production launch.</dd></div>
+    </dl>
+    <ul class="source-links"><li><a href="https://github.com/varunjakkampudi-tech/careerscope/blob/6a20a2422ba214977b77a4ac8ea037e93e13ac24/docs/ARCHITECTURE.md">Architecture and worker boundaries</a></li><li><a href="https://github.com/varunjakkampudi-tech/careerscope/blob/6a20a2422ba214977b77a4ac8ea037e93e13ac24/README.md">Setup and verification commands</a></li></ul>
+  </article>
+
+  <article id="oraone" class="case ora section" aria-labelledby="ora-title">
+    <header class="case-heading">
+      <p class="eyebrow">02 / OraOne</p>
+      <h2 id="ora-title">One origin for the dashboard and API.</h2>
+      <p>A configurable website chat product still needs clear boundaries between the dashboard login, the public widget and calls to a model provider.</p>
+    </header>
+    <ol class="case-flow" aria-label="OraOne dashboard architecture flow"><li>Dashboard browser</li><li>Caddy edge</li><li>FastAPI under /api</li><li>PostgreSQL + pgvector</li></ol>
+    <dl class="case-details">
+      <div><dt>Decision</dt><dd>Route the dashboard and API through one browser origin. Use an HttpOnly session cookie for dashboard sessions; the backend handles model-provider calls.</dd></div>
+      <div><dt>Trade-off</dt><dd>The browser integration stays simpler, but the edge routes and the separation between dashboard sessions and widget requests both need explicit configuration.</dd></div>
+      <div><dt>Evidence boundary</dt><dd>The published Compose topology describes shipped configuration, not the live environment. Real sign-in codes and model replies still depend on configured services.</dd></div>
+    </dl>
+    <ul class="source-links"><li><a href="https://github.com/varunjakkampudi-tech/OraOne/blob/3a07217e169ae65af42fe1d506cf50e40053008b/docs/architecture/DIAGRAMS.md">Architecture and sequence diagrams</a></li><li><a href="https://github.com/varunjakkampudi-tech/OraOne/blob/3a07217e169ae65af42fe1d506cf50e40053008b/docs/guides/WEBSITE-WIDGET.md">Widget integration guide</a></li></ul>
+  </article>
+
+  <article id="fixhub24" class="case fix section" aria-labelledby="fix-title">
+    <header class="case-heading">
+      <p class="eyebrow">03 / FixHub24</p>
+      <h2 id="fix-title">A retry shouldn’t open a second ticket.</h2>
+      <p>A network error can hide a successful submission. Two staff members can also act on the same support request from stale screens.</p>
+    </header>
+    <ol class="case-flow" aria-label="FixHub24 support request flow"><li>Signed-in requester</li><li>Paired request and key</li><li>Express API</li><li>Private request record</li></ol>
+    <dl class="case-details">
+      <div><dt>Decision</dt><dd>Reuse an idempotency key when submitted input is unchanged. For the same key and payload, the server returns the original request ID. Staff edits reject stale versions.</dd></div>
+      <div><dt>Trade-off</dt><dd>Key reuse and version checks require extra state, but prevent a lost response from creating duplicate tickets and stale edits from silently replacing newer work.</dd></div>
+      <div><dt>Evidence boundary</dt><dd>Support persistence needs the configured database and authentication. Local tests and synthetic fixtures do not prove staffed operations or live provider delivery.</dd></div>
+    </dl>
+    <ul class="source-links"><li><a href="https://github.com/varunjakkampudi-tech/FixHub24/blob/94d0f3d00426dc9b3870bda99c66b3f183eb9ef6/README.md#private-support-and-contact">Support workflow and limits</a></li><li><a href="https://github.com/varunjakkampudi-tech/FixHub24/blob/94d0f3d00426dc9b3870bda99c66b3f183eb9ef6/api/app.ts">API composition</a></li></ul>
+  </article>
+  <p class="case-return"><a class="secondary" href="./#work">Back to selected work <span aria-hidden="true">↗</span></a></p>
+</main>
+<footer class="wrap footer"><span>Varun Jakkampudi · Software Engineering Portfolio</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
