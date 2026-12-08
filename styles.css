@@ -93,3 +93,30 @@ nav [aria-current="page"] { color: var(--green); text-decoration: underline; }
 @media (max-width: 53rem) { .case-flow { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 38rem) { .case-details { grid-template-columns: minmax(0,1fr); gap: .15rem; } }
 @media (max-width: 24rem) { .case-flow { grid-template-columns: minmax(0,1fr); } }
+
+.brief { max-width: 57rem; padding-block-end: 2rem; }
+.brief .case-intro { padding-block-end: 1.55rem; }
+.brief .case-intro h1 { max-width: none; }
+.brief-profile, .brief-location { overflow-wrap: anywhere; }
+.brief-print-hint { color: var(--muted); }
+.brief-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.brief-project { border: 1px solid var(--line); border-radius: .7rem; padding: 1rem; background: white; }
+.brief-project h3 { font-size: clamp(1.45rem, 3vw, 1.9rem); }
+.brief-project p { color: var(--muted); }
+.brief-project a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (max-width: 42rem) { .brief-grid { grid-template-columns: minmax(0, 1fr); } }
+@media print {
+  .brief-page { background: white; color: black; font-size: 11pt; line-height: 1.4; }
+  .brief-page .skip, .brief-page .site-header, .brief-page .footer, .brief-print-hint { display: none; }
+  .brief-page .brief { width: auto; max-width: none; padding: 0; }
+  .brief-page .case-intro { padding: 0 0 .7em; }
+  .brief-page .lead { max-width: none; margin: .55em 0; }
+  .brief-page h1 { font-size: 29pt; }
+  .brief-page h2 { font-size: 17pt; }
+  .brief-page h3 { font-size: 13pt; }
+  .brief-page p, .brief-page a { color: black; }
+  .brief-grid { display: block; }
+  .brief-project { break-inside: avoid; border: 0; border-top: 1px solid #aaa; border-radius: 0; padding: .55em 0; }
+  .brief-project p { margin: .2em 0; }
+  .brief-project a { display: inline; min-height: 0; }
+}
