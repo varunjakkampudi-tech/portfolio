@@ -18,6 +18,8 @@ From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and 
 
 ## Before publishing
 
+Run `python -B .github/scripts/check-site.py` from the repository root. GitHub Actions runs the same offline check for local pages, assets, fragment links, and the focusable skip target. It does not check outbound sites or visual layout.
+
 At a narrow and a wide viewport, check that the page does not overflow horizontally, the project links reach public evidence, and the favicon and stylesheet load without errors. Use the keyboard to reach the skip link and navigate to the project sections.
 
 ## Publish after reviewing
