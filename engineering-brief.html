@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A printable engineering brief for Varun Jakkampudi, with evidence from three public full-stack projects.">
+  <meta name="theme-color" content="#f7f8f3">
+  <title>Engineering Brief | Varun Jakkampudi</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="brief-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap site-header">
+  <a class="brand" href="./" aria-label="Varun Jakkampudi, home"><span class="mark" aria-hidden="true">VJ</span> Varun Jakkampudi</a>
+  <nav aria-label="Main navigation"><a href="./#work">Work</a><a href="./case-studies.html">Case studies</a><a href="./engineering-brief.html" aria-current="page">Engineering brief</a><a href="https://github.com/varunjakkampudi-tech">GitHub</a></nav>
+</header>
+<main id="main" class="wrap brief" tabindex="-1">
+  <section class="case-intro" aria-labelledby="intro">
+    <p class="eyebrow">Engineering brief</p>
+    <h1 id="intro">Varun Jakkampudi</h1>
+    <p class="lead">I build React interfaces, typed APIs, and data workflows. These three examples show how I handle missing data, separate browser and backend responsibilities, and design for safe retries.</p>
+    <p class="brief-profile"><a href="https://github.com/varunjakkampudi-tech">github.com/varunjakkampudi-tech</a></p>
+    <p class="brief-print-hint">Use your browser’s Print or Save as PDF to keep a copy.</p>
+  </section>
+  <section aria-labelledby="evidence">
+    <h2 id="evidence">Selected evidence</h2>
+    <div class="brief-grid">
+      <article class="brief-project">
+        <h3>CareerScope</h3>
+        <p><strong>Next.js · Fastify · PostgreSQL · Redis</strong></p>
+        <p>Keep missing provider data explicitly unknown. Use a transactional outbox so background work does not depend on writing to a separate queue during the request.</p>
+        <p>In development; local checks do not establish live-provider coverage.</p>
+        <a href="./case-studies.html#careerscope">CareerScope case study</a>
+      </article>
+      <article class="brief-project">
+        <h3>OraOne</h3>
+        <p><strong>React · FastAPI · PostgreSQL and pgvector</strong></p>
+        <p>Serve dashboard and API on one origin. Keep the dashboard session token in an HttpOnly cookie and model-provider calls on the backend.</p>
+        <p>Real sign-in codes and model replies require configured services.</p>
+        <a href="./case-studies.html#oraone">OraOne case study</a>
+      </article>
+      <article class="brief-project">
+        <h3>FixHub24</h3>
+        <p><strong>Web demo · OpenAPI · PostgreSQL option</strong></p>
+        <p>Return the original support request ID for an unchanged retry. Reject stale staff updates rather than silently replacing newer work.</p>
+        <p>Local demonstration; no live marketplace operations claimed.</p>
+        <a href="./case-studies.html#fixhub24">FixHub24 case study</a>
+      </article>
+    </div>
+  </section>
+  <p class="brief-location">Portfolio: <a href="https://varunjakkampudi-tech.github.io/portfolio/">varunjakkampudi-tech.github.io/portfolio/</a></p>
+</main>
+<footer class="wrap footer"><span>Varun Jakkampudi | Software Engineering Portfolio</span><a href="#main">Back to top</a></footer>
+</body>
+</html>
