@@ -4,6 +4,12 @@ A responsive, dependency-free site for GitHub Pages. Only public project evidenc
 
 **Live site:** [Engineering Portfolio](https://varunjakkampudi-tech.github.io/portfolio/)
 
+## Site preview
+
+![Portfolio homepage with a navigation bar and an engineering diagram that connects web interfaces, APIs, and storage.](docs/portfolio-preview.png)
+
+Screenshot of the actual homepage served locally. Start with [Selected work](index.html#work), then follow the [case studies](case-studies.html) for design decisions and public source references, or open the [printable engineering brief](engineering-brief.html) for a shorter overview.
+
 ## Local preview
 
 From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/. No build is required. The site uses relative asset URLs, so it can live at either a domain root or a repository subpath.
