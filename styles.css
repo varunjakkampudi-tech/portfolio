@@ -6,7 +6,7 @@
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--sans); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--sans); overflow-wrap: anywhere; }
 a { color: var(--green); text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: .15em; }
 a:focus-visible { outline: 3px solid #106047; outline-offset: 4px; }
