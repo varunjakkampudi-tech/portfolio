@@ -45,7 +45,15 @@ flowchart TD
 
 Run `python -B .github/scripts/check-site.py` from the repository root. GitHub Actions runs the same offline check for local pages, assets, fragment links, and the focusable skip target. It does not check outbound sites or visual layout.
 
-At a narrow and a wide viewport, check that the page does not overflow horizontally, the project links reach public evidence, and the favicon and stylesheet load without errors. Use the keyboard to reach the skip link and navigate to the project sections.
+The browser smoke check serves all three routes under a local `/portfolio/` path. At 320, 390, and 1440 CSS pixels, Chromium verifies that the shared stylesheet loaded, the page has no horizontal overflow, and the keyboard skip link moves focus into the main content. It runs with page JavaScript disabled and reduced motion enabled. The engineering brief also generates an A4 PDF and checks that print styles hide site navigation while retaining the three project cards.
+
+```sh
+python -m pip install -r .github/scripts/browser-requirements.txt
+python -m playwright install chromium
+python -B .github/scripts/check-browser.py
+```
+
+On Linux, use `python -m playwright install --with-deps chromium` if the system dependencies are missing. GitHub Actions runs the browser check separately from static navigation. These checks do not visit outbound links or certify native browsers, assistive technology, or physical printing.
 
 ## Publish after reviewing
 
