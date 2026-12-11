@@ -23,6 +23,24 @@ From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and 
 - [favicon.svg](favicon.svg) is the local site icon.
 - `.nojekyll` keeps the deployment static.
 
+## How this portfolio is served
+
+GitHub Pages serves files from this repository as-is. Project source links leave the portfolio; the case studies' pinned GitHub links are evidence, not runtime dependencies. The portfolio has no backend.
+
+```mermaid
+flowchart TD
+    accTitle: How the portfolio is served
+    accDescr: A visitor requests a static page from GitHub Pages. The home page, case studies, and printable engineering brief share a stylesheet and favicon. Case studies link to pinned sources in public GitHub project repositories.
+    browser["Visitor's browser"] -->|Requests a page| pages["GitHub Pages · static files"]
+    pages --> home["Portfolio home"]
+    pages --> brief["Printable engineering brief"]
+    pages --> cases["Case studies"]
+    home --> assets["Shared CSS and SVG favicon"]
+    brief --> assets
+    cases --> assets
+    cases -.->|Links to pinned sources| github["Public GitHub project repositories"]
+```
+
 ## Before publishing
 
 Run `python -B .github/scripts/check-site.py` from the repository root. GitHub Actions runs the same offline check for local pages, assets, fragment links, and the focusable skip target. It does not check outbound sites or visual layout.
