@@ -103,11 +103,33 @@ def verify_site(repo, chromium_path):
                                                 assert page.evaluate(
                                                     "getComputedStyle(document.documentElement).fontSize"
                                                 ) == f"{size}px"
-                                                assert page.evaluate(
-                                                    "document.documentElement.scrollWidth"
-                                                ) <= width, (
-                                                    f"{name or 'homepage'} overflows with {size}px text at {width}px"
-                                                )
+                                                for extra_spacing in (False, True):
+                                                    override = None
+                                                    if extra_spacing:
+                                                        override = page.evaluate_handle(
+                                                            "(css) => { const style = document.createElement('style'); "
+                                                            "style.textContent = css; return document.head.appendChild(style); }",
+                                                            (
+                                                            "* { letter-spacing: .12em !important; "
+                                                            "word-spacing: .16em !important; }"
+                                                            ),
+                                                        )
+                                                    try:
+                                                        layout = page.evaluate("""() => ({
+                                                            width: document.documentElement.scrollWidth,
+                                                            outside: [...document.querySelectorAll('body *')]
+                                                                .map(el => [el.tagName, String(el.className),
+                                                                    Math.ceil(el.getBoundingClientRect().right)])
+                                                                .filter(([, , right]) => right > innerWidth)
+                                                                .slice(0, 12)
+                                                        })""")
+                                                        assert layout["width"] <= width, (
+                                                            f"{name or 'homepage'} overflows with {size}px text at "
+                                                            f"{width}px (extra spacing: {extra_spacing}): {layout}"
+                                                        )
+                                                    finally:
+                                                        if override:
+                                                            override.evaluate("node => node.remove()")
                                             finally:
                                                 page.evaluate("document.documentElement.style.removeProperty('font-size')")
                                 print(f"{width}px: three routes styled, no overflow, keyboard skip works")
