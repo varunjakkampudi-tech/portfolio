@@ -92,19 +92,46 @@ def verify_site(repo, chromium_path):
                                         "document.querySelector('main#main').contains("
                                         "document.activeElement)"
                                     ), f"{name or 'homepage'} did not skip header navigation"
-                                    if width == WIDTHS[0]:
-                                        # Browser-default text preferences can exceed 200%.
-                                        # Inject a root font size without changing the viewport.
-                                        page.evaluate("document.documentElement.style.fontSize = '48px'")
-                                        try:
-                                            assert page.evaluate(
-                                                "getComputedStyle(document.documentElement).fontSize"
-                                            ) == "48px"
-                                            assert page.evaluate(
-                                                "document.documentElement.scrollWidth"
-                                            ) <= width, f"{name or 'homepage'} overflows with 48px text"
-                                        finally:
-                                            page.evaluate("document.documentElement.style.removeProperty('font-size')")
+                                    if width in WIDTHS[:2]:
+                                        # Exercise large browser text preferences on narrow screens.
+                                        for size in (48, 64):
+                                            page.evaluate(
+                                                "(size) => document.documentElement.style.fontSize = size + 'px'",
+                                                size,
+                                            )
+                                            try:
+                                                assert page.evaluate(
+                                                    "getComputedStyle(document.documentElement).fontSize"
+                                                ) == f"{size}px"
+                                                for extra_spacing in (False, True):
+                                                    override = None
+                                                    if extra_spacing:
+                                                        override = page.evaluate_handle(
+                                                            "(css) => { const style = document.createElement('style'); "
+                                                            "style.textContent = css; return document.head.appendChild(style); }",
+                                                            (
+                                                            "* { letter-spacing: .12em !important; "
+                                                            "word-spacing: .16em !important; }"
+                                                            ),
+                                                        )
+                                                    try:
+                                                        layout = page.evaluate("""() => ({
+                                                            width: document.documentElement.scrollWidth,
+                                                            outside: [...document.querySelectorAll('body *')]
+                                                                .map(el => [el.tagName, String(el.className),
+                                                                    Math.ceil(el.getBoundingClientRect().right)])
+                                                                .filter(([, , right]) => right > innerWidth)
+                                                                .slice(0, 12)
+                                                        })""")
+                                                        assert layout["width"] <= width, (
+                                                            f"{name or 'homepage'} overflows with {size}px text at "
+                                                            f"{width}px (extra spacing: {extra_spacing}): {layout}"
+                                                        )
+                                                    finally:
+                                                        if override:
+                                                            override.evaluate("node => node.remove()")
+                                            finally:
+                                                page.evaluate("document.documentElement.style.removeProperty('font-size')")
                                 print(f"{width}px: three routes styled, no overflow, keyboard skip works")
 
                                 if width == WIDTHS[-1]:
