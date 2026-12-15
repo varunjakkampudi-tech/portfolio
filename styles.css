@@ -35,7 +35,7 @@ h3 { font-size: clamp(1.7rem, 3vw, 2.25rem); }
 .primary, .secondary { min-height: 46px; padding: .7rem 1rem; border-radius: .65rem; display: inline-flex; align-items: center; gap: .55rem; font-weight: 700; text-decoration: none; }
 .primary { color: white; background: var(--green); border: 1px solid var(--green); }
 .primary:hover { background: var(--green-dark); }
-.secondary { border: 1px solid #9bb5a7; }
+.secondary { max-width: 100%; flex-wrap: wrap; border: 1px solid #9bb5a7; }
 .secondary:hover { background: #e7eee3; }
 .diagram { align-self: center; background-color: var(--green-dark); background-image: radial-gradient(#3a6353 1px, transparent 1px); background-size: 15px 15px; border-radius: 1.2rem; color: #f3fbe9; padding: 1.4rem; box-shadow: 0 14px 36px #10362b24; }
 .diagram-head, .diagram-foot { color: var(--lime); font: 650 .76rem/1.45 var(--mono); }
@@ -83,7 +83,7 @@ nav [aria-current="page"] { color: var(--green); text-decoration: underline; }
 .case-heading { max-width: 66ch; }
 .case-heading > p:last-child { color: var(--muted); margin: .85rem 0 1.25rem; }
 .case-flow { counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .6rem; list-style: none; padding: 0; margin: 1.25rem 0; }
-.case-flow li { counter-increment: step; display: flex; align-items: center; gap: .65rem; border: 1px solid var(--line); border-radius: .65rem; min-width: 0; padding: .7rem; background: white; color: var(--ink); font-weight: 700; }
+.case-flow li { counter-increment: step; display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; border: 1px solid var(--line); border-radius: .65rem; min-width: 0; padding: .7rem; background: white; color: var(--ink); font-weight: 700; }
 .case-flow li::before { content: counter(step, decimal-leading-zero); flex: none; white-space: nowrap; color: var(--green); font: 700 .73rem/1 var(--mono); }
 .case-details { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .95rem; margin-bottom: .75rem; }
 .case-details dd { margin-top: .24rem; }
