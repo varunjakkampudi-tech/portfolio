@@ -92,6 +92,19 @@ def verify_site(repo, chromium_path):
                                         "document.querySelector('main#main').contains("
                                         "document.activeElement)"
                                     ), f"{name or 'homepage'} did not skip header navigation"
+                                    if width == WIDTHS[0]:
+                                        # Browser-default text preferences can exceed 200%.
+                                        # Inject a root font size without changing the viewport.
+                                        page.evaluate("document.documentElement.style.fontSize = '48px'")
+                                        try:
+                                            assert page.evaluate(
+                                                "getComputedStyle(document.documentElement).fontSize"
+                                            ) == "48px"
+                                            assert page.evaluate(
+                                                "document.documentElement.scrollWidth"
+                                            ) <= width, f"{name or 'homepage'} overflows with 48px text"
+                                        finally:
+                                            page.evaluate("document.documentElement.style.removeProperty('font-size')")
                                 print(f"{width}px: three routes styled, no overflow, keyboard skip works")
 
                                 if width == WIDTHS[-1]:
