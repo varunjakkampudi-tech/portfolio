@@ -43,7 +43,7 @@ flowchart TD
 
 ## Before publishing
 
-Run `python -B .github/scripts/check-site.py` from the repository root. GitHub Actions runs the same offline check for local pages, assets, fragment links, and the focusable skip target. It does not check outbound sites or visual layout.
+Run `python -B .github/scripts/check-site.py` from the repository root. GitHub Actions runs the same offline check for local pages, assets, fragment links, and the focusable skip target. It also verifies the homepage’s [Open Graph](https://ogp.me/) URL and tracked screenshot metadata. It does not check outbound sites, visual layout, or social-platform crawler caches.
 
 The browser smoke check serves all three routes under a local `/portfolio/` path. At 320, 390, and 1440 CSS pixels, Chromium verifies that the shared stylesheet loaded, the page has no horizontal overflow, and the keyboard skip link moves focus into the main content. It runs with page JavaScript disabled and reduced motion enabled. The engineering brief also generates an A4 PDF and checks that print styles hide site navigation while retaining the three project cards.
 

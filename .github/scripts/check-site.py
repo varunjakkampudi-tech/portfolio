@@ -1,5 +1,6 @@
 """Verify the portfolio's local navigation without a network or web server."""
 import argparse
+import struct
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -9,6 +10,8 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.ids = set()
+        self.open_graph = {}
+        self.canonicals = []
         self.duplicate_ids = set()
         self.references = []
         self.main_count = 0
@@ -19,6 +22,11 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        prop = attrs.get("property") or ""
+        if tag == "meta" and prop.startswith("og:"):
+            self.open_graph.setdefault(prop, []).append(attrs.get("content"))
+        if tag == "link" and "canonical" in (attrs.get("rel") or "").split():
+            self.canonicals.append(attrs.get("href"))
         element_id = attrs.get("id")
         if element_id:
             if element_id in self.ids:
@@ -34,10 +42,41 @@ class Page(HTMLParser):
                 self.references.append(attrs[attr])
 
 
+def verify_home_share(root, page):
+    site = "https://varunjakkampudi-tech.github.io/portfolio/"
+    image_path = "docs/portfolio-preview.png"
+    expected = {"og:type": "website", "og:url": site, "og:image": site + image_path}
+    errors = []
+    if page.canonicals != [site]:
+        errors.append("index.html: expected a single canonical GitHub Pages URL")
+    for prop in ("og:title", "og:description", "og:image:alt"):
+        values = page.open_graph.get(prop, [])
+        if len(values) != 1 or not (values[0] or "").strip():
+            errors.append(f"index.html: expected one nonempty {prop}")
+    header = b""
+    try:
+        with (root / image_path).open("rb") as image:
+            header = image.read(24)
+    except OSError:
+        pass
+    if len(header) != 24 or header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR":
+        errors.append("index.html: shared preview must point to the tracked PNG")
+    else:
+        width, height = struct.unpack(">II", header[16:24])
+        expected.update({"og:image:width": str(width), "og:image:height": str(height)})
+    for prop, value in expected.items():
+        if page.open_graph.get(prop) != [value]:
+            errors.append(f"index.html: {prop} must match the published site or image")
+    return errors
+
+
 def verify(root):
     pages = {file.resolve(): Page(file) for file in sorted(root.glob("*.html"))}
     errors = []
     checked = 0
+    home = pages.get(root / "index.html")
+    if home:
+        errors.extend(verify_home_share(root, home))
     for name in ("index.html", "case-studies.html"):
         if root / name not in pages:
             errors.append(f"{name}: required HTML page missing")
